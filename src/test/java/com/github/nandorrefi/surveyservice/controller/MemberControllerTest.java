@@ -1,5 +1,6 @@
 package com.github.nandorrefi.surveyservice.controller;
 
+import com.github.nandorrefi.surveyservice.domain.presentation.PointDto;
 import com.github.nandorrefi.surveyservice.domain.presentation.SurveyDto;
 import com.github.nandorrefi.surveyservice.service.MemberService;
 import org.junit.jupiter.api.Test;
@@ -49,6 +50,29 @@ class MemberControllerTest {
                 .thenReturn(new SliceImpl<>(List.of(), PageRequest.of(0, 10), false));
 
         mockMvc.perform(get("/api/v1/member/1/completed-surveys"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isEmpty());
+    }
+
+    @Test
+    void returnsCollectedPointsForMember() throws Exception {
+        PointDto dto = PointDto.builder().surveyId(10L).collectedPoints(5).build();
+        when(memberService.getCollectedPoints(any(Long.class), any()))
+                .thenReturn(new SliceImpl<>(List.of(dto), PageRequest.of(0, 10), false));
+
+        mockMvc.perform(get("/api/v1/member/1/collected-points"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].surveyId").value(10))
+                .andExpect(jsonPath("$.content[0].collectedPoints").value(5))
+                .andExpect(jsonPath("$.last").value(true));
+    }
+
+    @Test
+    void returnsEmptySliceWhenMemberHasNoCollectedPoints() throws Exception {
+        when(memberService.getCollectedPoints(any(Long.class), any()))
+                .thenReturn(new SliceImpl<>(List.of(), PageRequest.of(0, 10), false));
+
+        mockMvc.perform(get("/api/v1/member/1/collected-points"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").isEmpty());
     }

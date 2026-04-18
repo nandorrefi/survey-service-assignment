@@ -1,5 +1,6 @@
 package com.github.nandorrefi.surveyservice.controller;
 
+import com.github.nandorrefi.surveyservice.domain.presentation.PointDto;
 import com.github.nandorrefi.surveyservice.domain.presentation.SurveyDto;
 import com.github.nandorrefi.surveyservice.service.MemberService;
 import lombok.RequiredArgsConstructor;
@@ -19,5 +20,10 @@ public class MemberController {
     @GetMapping("/{memberId}/completed-surveys")
     public Slice<SurveyDto> getCompletedSurveysByMember(@PathVariable("memberId") Long memberId, Pageable pageable) {
         return memberService.getCompletedSurveys(memberId, pageable);
+    }
+
+    @GetMapping("/{memberId}/collected-points")
+    public Slice<PointDto> getCollectedPointsByMember(@PathVariable("memberId") Long memberId, Pageable pageable) {
+        return memberService.getCollectedPoints(memberId, pageable);
     }
 }
