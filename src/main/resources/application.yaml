@@ -1,3 +1,6 @@
 spring:
   application:
     name: surveyservice
+  jpa:
+    hibernate:
+      ddl-auto: create
