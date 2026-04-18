@@ -1,4 +1,4 @@
-package com.github.nandorrefi.surveyservice.entity;
+package com.github.nandorrefi.surveyservice.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

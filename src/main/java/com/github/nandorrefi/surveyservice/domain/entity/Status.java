@@ -1,4 +1,4 @@
-package com.github.nandorrefi.surveyservice.entity;
+package com.github.nandorrefi.surveyservice.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,6 +19,13 @@ import lombok.Setter;
 @NoArgsConstructor
 @Table(name = "statuses")
 public class Status {
+
+    public class Name {
+        public static final String NOT_ASKED = "Not asked";
+        public static final String REJECTED = "Rejected";
+        public static final String FILTERED = "Filtered";
+        public static final String COMPLETED = "Completed";
+    }
 
     @Id
     @Column(name = "status_id")

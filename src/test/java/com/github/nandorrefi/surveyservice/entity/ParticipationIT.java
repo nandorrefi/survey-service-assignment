@@ -1,5 +1,9 @@
 package com.github.nandorrefi.surveyservice.entity;
 
+import com.github.nandorrefi.surveyservice.domain.entity.Member;
+import com.github.nandorrefi.surveyservice.domain.entity.Participation;
+import com.github.nandorrefi.surveyservice.domain.entity.Status;
+import com.github.nandorrefi.surveyservice.domain.entity.Survey;
 import com.github.nandorrefi.surveyservice.repository.MemberRepository;
 import com.github.nandorrefi.surveyservice.repository.ParticipationRepository;
 import com.github.nandorrefi.surveyservice.repository.StatusRepository;

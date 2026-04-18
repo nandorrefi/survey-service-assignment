@@ -1,6 +1,6 @@
 package com.github.nandorrefi.surveyservice.bootstrap;
 
-import com.github.nandorrefi.surveyservice.entity.Participation;
+import com.github.nandorrefi.surveyservice.domain.entity.Participation;
 import com.github.nandorrefi.surveyservice.repository.MemberRepository;
 import com.github.nandorrefi.surveyservice.repository.ParticipationRepository;
 import com.github.nandorrefi.surveyservice.repository.StatusRepository;

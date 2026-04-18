@@ -1,5 +1,6 @@
 package com.github.nandorrefi.surveyservice.entity;
 
+import com.github.nandorrefi.surveyservice.domain.entity.Status;
 import com.github.nandorrefi.surveyservice.repository.StatusRepository;
 import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;

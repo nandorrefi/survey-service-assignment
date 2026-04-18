@@ -1,8 +1,9 @@
-package com.github.nandorrefi.surveyservice.entity;
+package com.github.nandorrefi.surveyservice.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -12,6 +13,9 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -38,5 +42,9 @@ public class Member {
     @NotNull
     @Column(name = "is_active", nullable = false)
     private Boolean isActive;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "member")
+    private Set<Participation> participations = new HashSet<>();
 }
 
