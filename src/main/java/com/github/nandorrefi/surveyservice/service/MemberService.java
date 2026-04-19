@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
 
@@ -26,25 +27,26 @@ public class MemberService {
     private final SurveyRepository surveyRepository;
     private final SurveyFactory surveyFactory;
 
-    public Slice<SurveyDto> getCompletedSurveys(Long memberId, Pageable pageable) {
-        return surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusName(memberId, COMPLETED.getName(), pageable)
+    public Slice<SurveyDto> getCompletedSurveys(long memberId, Pageable pageable) {
+        return surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusId(memberId, COMPLETED.getId(), pageable)
                 .map(surveyFactory::entityToDto);
     }
 
-    public Slice<PointDto> getCollectedPoints(Long memberId, Pageable pageable) {
-        return participationRepository.findAllByMemberIdAndStatusNameIn(memberId, Set.of(COMPLETED.getName(), FILTERED.getName()), pageable)
+    @Transactional
+    public Slice<PointDto> getCollectedPoints(long memberId, Pageable pageable) {
+        return participationRepository.findAllByMemberIdAndStatusIdIn(memberId, Set.of(COMPLETED.getId(), FILTERED.getId()), pageable)
                 .map(this::getPointsFromParticipation);
     }
 
     private PointDto getPointsFromParticipation(Participation participation) {
-        if (participation.getStatus().getName().equals(COMPLETED.getName())) {
+        if (participation.getStatus().getId().equals(COMPLETED.getId())) {
             return PointDto.builder()
                     .surveyId(participation.getSurvey().getId())
                     .collectedPoints(participation.getSurvey().getCompletionPoints())
                     .build();
         }
 
-        if (participation.getStatus().getName().equals(FILTERED.getName())) {
+        if (participation.getStatus().getId().equals(FILTERED.getId())) {
             return PointDto.builder()
                     .surveyId(participation.getSurvey().getId())
                     .collectedPoints(participation.getSurvey().getFilteredPoints())

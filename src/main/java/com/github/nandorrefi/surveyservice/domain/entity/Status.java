@@ -28,7 +28,7 @@ public class Status {
         FILTERED(3L, "Filtered"),
         COMPLETED(4L, "Completed");
 
-        private final Long id;
+        private final long id;
         private final String name;
     }
 

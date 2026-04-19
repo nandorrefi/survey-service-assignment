@@ -48,7 +48,7 @@ class MemberServiceTest {
         SurveyDto dto = SurveyDto.builder().id(10L).name("Survey 01").expectedCompletes(30).completionPoints(5).filteredPoints(2).build();
         PageRequest pageable = PageRequest.of(0, 10);
 
-        when(surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusName(1L, COMPLETED.getName(), pageable))
+        when(surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusId(1L, COMPLETED.getId(), pageable))
                 .thenReturn(new SliceImpl<>(List.of(survey), pageable, false));
         when(surveyFactory.entityToDto(survey)).thenReturn(dto);
 
@@ -62,7 +62,7 @@ class MemberServiceTest {
     void returnsEmptySliceWhenMemberHasNoCompletedSurveys() {
         PageRequest pageable = PageRequest.of(0, 10);
 
-        when(surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusName(1L, COMPLETED.getName(), pageable))
+        when(surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusId(1L, COMPLETED.getId(), pageable))
                 .thenReturn(new SliceImpl<>(List.of(), pageable, false));
 
         Slice<SurveyDto> result = memberService.getCompletedSurveys(1L, pageable);
@@ -77,7 +77,7 @@ class MemberServiceTest {
         SurveyDto dto = SurveyDto.builder().id(10L).name("Survey 01").expectedCompletes(30).completionPoints(5).filteredPoints(2).build();
         PageRequest pageable = PageRequest.of(0, 1);
 
-        when(surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusName(1L, COMPLETED.getName(), pageable))
+        when(surveyRepository.findAllByParticipationsMemberIdAndParticipationsStatusId(1L, COMPLETED.getId(), pageable))
                 .thenReturn(new SliceImpl<>(List.of(survey), pageable, true));
         when(surveyFactory.entityToDto(survey)).thenReturn(dto);
 
@@ -106,7 +106,7 @@ class MemberServiceTest {
                 .build();
         PageRequest pageable = PageRequest.of(0, 10);
 
-        when(participationRepository.findAllByMemberIdAndStatusNameIn(eq(1L), eq(Set.of(COMPLETED.getName(), FILTERED.getName())), eq(pageable)))
+        when(participationRepository.findAllByMemberIdAndStatusIdIn(eq(1L), eq(Set.of(COMPLETED.getId(), FILTERED.getId())), eq(pageable)))
                 .thenReturn(new SliceImpl<>(List.of(completedParticipation, filteredParticipation), pageable, false));
 
         Slice<PointDto> result = memberService.getCollectedPoints(1L, pageable);
@@ -122,7 +122,7 @@ class MemberServiceTest {
     void returnsEmptySliceWhenMemberHasNoCollectedPoints() {
         PageRequest pageable = PageRequest.of(0, 10);
 
-        when(participationRepository.findAllByMemberIdAndStatusNameIn(eq(1L), eq(Set.of(COMPLETED.getName(), FILTERED.getName())), eq(pageable)))
+        when(participationRepository.findAllByMemberIdAndStatusIdIn(eq(1L), eq(Set.of(COMPLETED.getId(), FILTERED.getId())), eq(pageable)))
                 .thenReturn(new SliceImpl<>(List.of(), pageable, false));
 
         Slice<PointDto> result = memberService.getCollectedPoints(1L, pageable);
@@ -143,7 +143,7 @@ class MemberServiceTest {
                 .build();
         PageRequest pageable = PageRequest.of(0, 1);
 
-        when(participationRepository.findAllByMemberIdAndStatusNameIn(eq(1L), eq(Set.of(COMPLETED.getName(), FILTERED.getName())), eq(pageable)))
+        when(participationRepository.findAllByMemberIdAndStatusIdIn(eq(1L), eq(Set.of(COMPLETED.getId(), FILTERED.getId())), eq(pageable)))
                 .thenReturn(new SliceImpl<>(List.of(participation), pageable, true));
 
         Slice<PointDto> result = memberService.getCollectedPoints(1L, pageable);

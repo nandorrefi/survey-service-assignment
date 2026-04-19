@@ -17,13 +17,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class MemberController {
     private final MemberService memberService;
 
+    // Task 2b
     @GetMapping("/{memberId}/completed-surveys")
-    public Slice<SurveyDto> getCompletedSurveysByMember(@PathVariable("memberId") Long memberId, Pageable pageable) {
+    public Slice<SurveyDto> getCompletedSurveysByMember(@PathVariable("memberId") long memberId, Pageable pageable) {
         return memberService.getCompletedSurveys(memberId, pageable);
     }
 
+    // Task 2c
     @GetMapping("/{memberId}/collected-points")
-    public Slice<PointDto> getCollectedPointsByMember(@PathVariable("memberId") Long memberId, Pageable pageable) {
+    public Slice<PointDto> getCollectedPointsByMember(@PathVariable("memberId") long memberId, Pageable pageable) {
         return memberService.getCollectedPoints(memberId, pageable);
     }
 }

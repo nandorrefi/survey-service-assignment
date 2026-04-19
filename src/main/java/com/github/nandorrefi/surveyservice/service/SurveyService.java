@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -33,16 +34,17 @@ public class SurveyService {
     private final SurveyRepository surveyRepository;
     private final MemberFactory memberFactory;
 
-    public Slice<MemberDto> getMembersWhoCompletedSurvey(Long surveyId, Pageable pageable) {
-        return memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusName(surveyId, COMPLETED.getName(), pageable)
+    public Slice<MemberDto> getMembersWhoCompletedSurvey(long surveyId, Pageable pageable) {
+        return memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusId(surveyId, COMPLETED.getId(), pageable)
                 .map(memberFactory::entityToDto);
     }
 
-    public Slice<MemberDto> getEligibleMembers(Long surveyId, Pageable pageable) {
+    public Slice<MemberDto> getEligibleMembers(long surveyId, Pageable pageable) {
         return memberRepository.findEligibleMembersForSurvey(surveyId, pageable)
                 .map(memberFactory::entityToDto);
     }
 
+    @Transactional
     public Slice<SurveyStatisticsDto> getStatistics(Pageable pageable) {
         return surveyRepository.findAllBy(pageable)
                 .map(this::getStatisticsFromSurvey);

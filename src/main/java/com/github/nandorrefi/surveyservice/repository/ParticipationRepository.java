@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Collection;
 
 public interface ParticipationRepository extends JpaRepository<Participation, Participation.ParticipationId> {
-    Slice<Participation> findAllByMemberIdAndStatusNameIn(Long memberId, Collection<String> statusNames, Pageable pageable);
+    Slice<Participation> findAllByMemberIdAndStatusIdIn(long memberId, Collection<Long> statusIds, Pageable pageable);
 }

@@ -8,12 +8,12 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface MemberRepository extends JpaRepository<Member, Long> {
-    Slice<Member> findAllByParticipationsSurveyIdAndParticipationsStatusName(Long surveyId, String statusName, Pageable pageable);
+    Slice<Member> findAllByParticipationsSurveyIdAndParticipationsStatusId(long surveyId, long statusId, Pageable pageable);
 
     @Query("""
             SELECT DISTINCT m FROM Member m LEFT JOIN m.participations p
             WITH p.survey.id = :surveyId
             WHERE ( p IS NULL OR p.status.id IN (1, 2) ) AND m.isActive = True
             """)
-    Slice<Member> findEligibleMembersForSurvey(@Param("surveyId") Long surveyId, Pageable pageable);
+    Slice<Member> findEligibleMembersForSurvey(@Param("surveyId") long surveyId, Pageable pageable);
 }

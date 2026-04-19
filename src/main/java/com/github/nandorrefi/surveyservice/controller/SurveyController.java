@@ -17,16 +17,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class SurveyController {
     private final SurveyService surveyService;
 
+    // Task 2a
     @GetMapping("/{surveyId}/completed-by")
-    public Slice<MemberDto> getMembersWhoCompletedSurvey(@PathVariable("surveyId") Long surveyId, Pageable pageable) {
+    public Slice<MemberDto> getMembersWhoCompletedSurvey(@PathVariable("surveyId") long surveyId, Pageable pageable) {
         return surveyService.getMembersWhoCompletedSurvey(surveyId, pageable);
     }
 
+    // Task 2d
     @GetMapping("/{surveyId}/eligible-members")
-    public Slice<MemberDto> getEligibleMembers(@PathVariable("surveyId") Long surveyId, Pageable pageable) {
+    public Slice<MemberDto> getEligibleMembers(@PathVariable("surveyId") long surveyId, Pageable pageable) {
         return surveyService.getEligibleMembers(surveyId, pageable);
     }
 
+    // Task 2e
     @GetMapping("/statistics")
     public Slice<SurveyStatisticsDto> getStatistics(Pageable pageable) {
         return surveyService.getStatistics(pageable);

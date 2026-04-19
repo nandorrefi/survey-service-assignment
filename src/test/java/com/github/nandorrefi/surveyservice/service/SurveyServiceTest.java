@@ -49,7 +49,7 @@ class SurveyServiceTest {
         MemberDto dto = MemberDto.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
         PageRequest pageable = PageRequest.of(0, 10);
 
-        when(memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusName(10L, COMPLETED.getName(), pageable))
+        when(memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusId(10L, COMPLETED.getId(), pageable))
                 .thenReturn(new SliceImpl<>(List.of(member), pageable, false));
         when(memberFactory.entityToDto(member)).thenReturn(dto);
 
@@ -63,7 +63,7 @@ class SurveyServiceTest {
     void returnsEmptySliceWhenNoCompletedParticipations() {
         PageRequest pageable = PageRequest.of(0, 10);
 
-        when(memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusName(10L, COMPLETED.getName(), pageable))
+        when(memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusId(10L, COMPLETED.getId(), pageable))
                 .thenReturn(new SliceImpl<>(List.of(), pageable, false));
 
         Slice<MemberDto> result = surveyService.getMembersWhoCompletedSurvey(10L, pageable);
@@ -78,7 +78,7 @@ class SurveyServiceTest {
         MemberDto dto = MemberDto.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
         PageRequest pageable = PageRequest.of(0, 1);
 
-        when(memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusName(10L, COMPLETED.getName(), pageable))
+        when(memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusId(10L, COMPLETED.getId(), pageable))
                 .thenReturn(new SliceImpl<>(List.of(member), pageable, true));
         when(memberFactory.entityToDto(member)).thenReturn(dto);
 
