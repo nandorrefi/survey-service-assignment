@@ -51,4 +51,29 @@ class SurveyControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").isEmpty());
     }
+
+    @Test
+    void returnsEligibleMembers() throws Exception {
+        MemberDto dto = MemberDto.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
+        when(surveyService.getEligibleMembers(any(Long.class), any()))
+                .thenReturn(new SliceImpl<>(List.of(dto), PageRequest.of(0, 10), false));
+
+        mockMvc.perform(get("/api/v1/survey/10/eligible-members"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(1))
+                .andExpect(jsonPath("$.content[0].fullName").value("Jane Doe"))
+                .andExpect(jsonPath("$.content[0].emailAddress").value("jane@example.com"))
+                .andExpect(jsonPath("$.content[0].isActive").value(true))
+                .andExpect(jsonPath("$.last").value(true));
+    }
+
+    @Test
+    void returnsEmptySliceWhenNoEligibleMembersExist() throws Exception {
+        when(surveyService.getEligibleMembers(any(Long.class), any()))
+                .thenReturn(new SliceImpl<>(List.of(), PageRequest.of(0, 10), false));
+
+        mockMvc.perform(get("/api/v1/survey/10/eligible-members"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isEmpty());
+    }
 }

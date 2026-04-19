@@ -75,4 +75,49 @@ class SurveyServiceTest {
         assertThat(result.hasNext()).isTrue();
         assertThat(result.getContent()).containsExactly(dto);
     }
+
+    @Test
+    void returnsEligibleMembersForSurvey() {
+        Member member = Member.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
+        MemberDto dto = MemberDto.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
+        PageRequest pageable = PageRequest.of(0, 10);
+
+        when(memberRepository.findEligibleMembersForSurvey(10L, pageable))
+                .thenReturn(new SliceImpl<>(List.of(member), pageable, false));
+        when(memberFactory.entityToDto(member)).thenReturn(dto);
+
+        Slice<MemberDto> result = surveyService.getEligibleMembers(10L, pageable);
+
+        assertThat(result.getContent()).containsExactly(dto);
+        assertThat(result.hasNext()).isFalse();
+    }
+
+    @Test
+    void returnsEmptySliceWhenNoEligibleMembersExist() {
+        PageRequest pageable = PageRequest.of(0, 10);
+
+        when(memberRepository.findEligibleMembersForSurvey(10L, pageable))
+                .thenReturn(new SliceImpl<>(List.of(), pageable, false));
+
+        Slice<MemberDto> result = surveyService.getEligibleMembers(10L, pageable);
+
+        assertThat(result.getContent()).isEmpty();
+        assertThat(result.hasNext()).isFalse();
+    }
+
+    @Test
+    void indicatesNextPageWhenMoreEligibleMembersExist() {
+        Member member = Member.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
+        MemberDto dto = MemberDto.builder().id(1L).fullName("Jane Doe").emailAddress("jane@example.com").isActive(true).build();
+        PageRequest pageable = PageRequest.of(0, 1);
+
+        when(memberRepository.findEligibleMembersForSurvey(10L, pageable))
+                .thenReturn(new SliceImpl<>(List.of(member), pageable, true));
+        when(memberFactory.entityToDto(member)).thenReturn(dto);
+
+        Slice<MemberDto> result = surveyService.getEligibleMembers(10L, pageable);
+
+        assertThat(result.hasNext()).isTrue();
+        assertThat(result.getContent()).containsExactly(dto);
+    }
 }

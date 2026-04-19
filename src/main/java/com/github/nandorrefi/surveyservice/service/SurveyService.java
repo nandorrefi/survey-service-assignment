@@ -21,4 +21,9 @@ public class SurveyService {
         return memberRepository.findAllByParticipationsSurveyIdAndParticipationsStatusName(surveyId, COMPLETED, pageable)
                 .map(memberFactory::entityToDto);
     }
+
+    public Slice<MemberDto> getEligibleMembers(Long surveyId, Pageable pageable) {
+        return memberRepository.findEligibleMembersForSurvey(surveyId, pageable)
+                .map(memberFactory::entityToDto);
+    }
 }

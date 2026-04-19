@@ -20,4 +20,9 @@ public class SurveyController {
     public Slice<MemberDto> getMembersWhoCompletedSurvey(@PathVariable("surveyId") Long surveyId, Pageable pageable) {
         return surveyService.getMembersWhoCompletedSurvey(surveyId, pageable);
     }
+
+    @GetMapping("/{surveyId}/eligible-members")
+    public Slice<MemberDto> getEligibleMembers(@PathVariable("surveyId") Long surveyId, Pageable pageable) {
+        return surveyService.getEligibleMembers(surveyId, pageable);
+    }
 }
