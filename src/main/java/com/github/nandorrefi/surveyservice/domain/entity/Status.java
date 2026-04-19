@@ -20,11 +20,16 @@ import lombok.Setter;
 @Table(name = "statuses")
 public class Status {
 
-    public class Name {
-        public static final String NOT_ASKED = "Not asked";
-        public static final String REJECTED = "Rejected";
-        public static final String FILTERED = "Filtered";
-        public static final String COMPLETED = "Completed";
+    @Getter
+    @AllArgsConstructor
+    public enum StatusEnum {
+        NOT_ASKED(1L, "Not asked"),
+        REJECTED(2L, "Rejected"),
+        FILTERED(3L, "Filtered"),
+        COMPLETED(4L, "Completed");
+
+        private final Long id;
+        private final String name;
     }
 
     @Id
@@ -35,4 +40,3 @@ public class Status {
     @Column(name = "name", nullable = false, unique = true)
     private String name;
 }
-

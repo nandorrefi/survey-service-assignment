@@ -1,6 +1,7 @@
 package com.github.nandorrefi.surveyservice.controller;
 
 import com.github.nandorrefi.surveyservice.domain.presentation.MemberDto;
+import com.github.nandorrefi.surveyservice.domain.presentation.SurveyStatisticsDto;
 import com.github.nandorrefi.surveyservice.service.SurveyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -24,5 +25,10 @@ public class SurveyController {
     @GetMapping("/{surveyId}/eligible-members")
     public Slice<MemberDto> getEligibleMembers(@PathVariable("surveyId") Long surveyId, Pageable pageable) {
         return surveyService.getEligibleMembers(surveyId, pageable);
+    }
+
+    @GetMapping("/statistics")
+    public Slice<SurveyStatisticsDto> getStatistics(Pageable pageable) {
+        return surveyService.getStatistics(pageable);
     }
 }

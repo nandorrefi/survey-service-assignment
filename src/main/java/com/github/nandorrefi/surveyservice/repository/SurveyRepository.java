@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SurveyRepository extends JpaRepository<Survey, Long> {
     Slice<Survey> findAllByParticipationsMemberIdAndParticipationsStatusName(Long memberId, String statusName, Pageable pageable);
+    Slice<Survey> findAllBy(Pageable pageable);
 }
-
