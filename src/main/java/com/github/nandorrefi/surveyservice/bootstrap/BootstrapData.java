@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
@@ -36,9 +37,16 @@ public class BootstrapData implements CommandLineRunner {
     private final ParticipationRepository participationRepository;
     private final StatusRepository statusRepository;
     private final SurveyRepository surveyRepository;
+    @Value("${data.bootstrap-enabled:true}")
+    private final boolean isEnabled;
 
     @Override
     public void run(String... args) throws Exception {
+        if (!isEnabled) {
+            log.info("Bootstrap is disabled. Data is not loaded");
+            return;
+        }
+
         loadStatuses();
         loadMembers();
         loadSurveys();
